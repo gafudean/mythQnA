@@ -20,6 +20,7 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
+@media(max-width:600px){html{scroll-padding-top:110px}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.2;margin:0;text-wrap:balance}
 a{color:inherit}
@@ -88,11 +89,49 @@ footer{background:var(--red2);color:#f3d9d2;font-size:15px}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
 footer h3{color:var(--gold);font-size:18px;margin-bottom:8px}
 footer p{margin:0 0 8px}
+@media(max-width:600px){
+body{font-size:16px;line-height:1.7}
+nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:16px;padding:6px 16px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav b{font-size:17px;flex:none}
+nav a{flex:none;font-size:15px;padding:10px 0}
+nav .lg{display:none}
+.hero{padding-top:20px}
+.hero .wrap{gap:8px}
+.burner{height:130px}
+.hero h1{font-size:30px}
+.hero p{font-size:16px;margin:10px 0 16px}
+.search{margin-bottom:24px}
+.sec-h{margin-bottom:14px}
+.sec-h h2{font-size:24px}
+.sec-h p{font-size:14px}
+.scams{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
+.scams::-webkit-scrollbar{display:none}
+.scam{flex:0 0 85%;scroll-snap-align:center;padding:16px}
+.scam h3{font-size:19px}
+.swipe{display:block}
+.flags li{padding:10px 12px;font-size:15px}
+.help{padding:18px}
+.help dt{font-size:26px}
+#topics .sec-h{margin-bottom:10px}
+.topics{display:flex;overflow-x:auto;gap:8px;position:sticky;top:56px;z-index:4;background:var(--bg);margin:0 -16px;padding:8px 16px;scrollbar-width:none}
+.topics::-webkit-scrollbar{display:none}
+.topic{flex:none;width:auto;min-height:40px;padding:8px 14px;font-size:15px;border-radius:99px;gap:6px}
+.topic small{font-size:12px}
+.qa{margin-top:12px;gap:10px}
+.qa summary{padding:14px 14px;font-size:17px;gap:10px}
+.qa summary::before{width:28px;height:28px;font-size:14px}
+.ans{padding:0 14px 14px}
+.ans .lead{font-size:16px}
+.top{display:grid}
+}
+.swipe{display:none;font-size:13px;color:var(--mute);margin:6px 0 0}
+.top{display:none;position:fixed;right:16px;bottom:16px;z-index:6;width:48px;height:48px;place-items:center;border-radius:50%;background:var(--red);color:#fff;text-decoration:none;font-size:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 @media(max-width:760px){.hero .wrap,.warn .wrap{grid-template-columns:minmax(0,1fr)}.burner{height:220px;order:-1}.ans{padding-left:20px}.qa .tag{display:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>信仰不迷思</b><a href="#scams">常見騙局</a><a href="#warn">警訊與求助</a><a href="#topics">主題問答</a><a href="#about">關於本站</a></div></nav>
+<nav><div class="wrap"><b>信仰不迷思</b><a href="#scams"><span class="lg">常見</span>騙局</a><a href="#warn">警訊<span class="lg">與求助</span></a><a href="#topics"><span class="lg">主題</span>問答</a><a href="#about">關於<span class="lg">本站</span></a></div></nav>
 
 <header class="band hero">
   <div class="wrap">
@@ -127,6 +166,7 @@ footer p{margin:0 0 8px}
   <div class="wrap">
     <div class="sec-h"><h2>常見的宗教與民俗騙局</h2><p>以下都是台灣近年法院判決或新聞報導過的真實類型。</p></div>
     <div class="scams" id="scamList"></div>
+    <p class="swipe">左右滑動看更多騙局類型 →</p>
   </div>
 </section>
 
@@ -164,6 +204,7 @@ footer p{margin:0 0 8px}
     <div><h3>提醒</h3><p>本站內容為信仰觀念的分享，不能取代醫療、法律或心理專業協助。</p></div>
   </div>
 </footer>
+<a class="top" href="#" aria-label="回到頂端">↑</a>
 
 <script src="qa.js"></script>
 <script>
@@ -195,7 +236,7 @@ const render=()=>{
   em.style.display=list.length?'none':'block';
   tl.querySelectorAll('.topic').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===cur));
 };
-tl.addEventListener('click',e=>{const b=e.target.closest('.topic');if(!b)return;cur=cur===b.dataset.t?'':b.dataset.t;render();});
+tl.addEventListener('click',e=>{const b=e.target.closest('.topic');if(!b)return;cur=cur===b.dataset.t?'':b.dataset.t;render();if(innerWidth<=600)ql.scrollIntoView({behavior:'smooth',block:'start'});});
 qi.addEventListener('input',()=>{render();});
 document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();render();document.getElementById('topics').scrollIntoView({behavior:'smooth'});});
 document.getElementById('total').textContent=qa.length;
