@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信仰不迷思</title>
+<meta name="claude:search" content="以問與答方式破除台灣宗教與民俗信仰迷思的網站樣板頁。首頁列出常見宗教騙局類型、受害警訊與求助電話，並依超度、拜拜、嬰靈、中邪、收驚等主題分類問答，可搜尋。廟宇朱紅與金色配色，像一張寺廟告示。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday public-service: calm, trustworthy, plain words for all ages
+   IDEA a temple notice board: vermilion lintel, gold lettering, posted notices you read before you pay anyone
+   PICTURE an incense burner whose smoke curls into a question mark
+   COLOUR vermilion #a8231b dominant, warm white ground, temple gold #d9a531 accent, ink #221a17
+   TYPE Noto Serif TC 900 for titles + Noto Sans TC for text
+   LAYOUT laptop: red band with title left, burner picture right; phone: title, picture, search stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#17110f);--ink:light-dark(#221a17,#f3ebe4);--mute:light-dark(#6b5d55,#b9aaa0);--red:#a8231b;--red2:light-dark(#7e140e,#5c0f0a);--gold:#d9a531;--card:light-dark(#ffffff,#221917);--line:light-dark(#eadfd5,#3a2c27);--tint:light-dark(#fbefe6,#2a1b17)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.2;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sample{background:var(--gold);color:#221a17;text-align:center;font-size:14px;padding:6px 16px}
+nav{position:sticky;top:0;z-index:5;background:var(--red2);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px max(5vw,16px)}
+nav b{font-family:"Noto Serif TC",serif;font-size:20px;color:var(--gold);margin-right:auto}
+nav a{text-decoration:none;font-size:15px;padding:8px 0;opacity:.92}
+nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--red);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:900;letter-spacing:-.01em}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:18px;max-width:34em;margin:16px 0 24px;color:#fbe9e2}
+.search{display:flex;gap:8px;max-width:520px;margin-bottom:clamp(28px,4vw,56px)}
+.search input{flex:1;font-size:16px;font-family:inherit;padding:12px 14px;border-radius:8px;border:2px solid var(--gold);background:#fff;color:#221a17;min-height:48px}
+.search input:focus{outline:3px solid #fff;outline-offset:2px}
+.burner{height:320px;position:relative}
+.burner svg{position:absolute;inset:0;width:100%;height:100%}
+.smoke{stroke-dasharray:6 14;animation:rise 6s linear infinite}
+@keyframes rise{to{stroke-dashoffset:-200}}
+@media(prefers-reduced-motion:reduce){.smoke{animation:none}}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:24px}
+.sec-h h2{font-size:clamp(28px,3.4vw,38px)}
+.sec-h p{margin:0;color:var(--mute);max-width:40em}
+.scams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.scam{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:6px;padding:20px 22px}
+.scam h3{font-size:21px;margin-bottom:8px}
+.scam .say{background:var(--tint);border-radius:4px;padding:8px 12px;margin:0 0 10px;font-weight:500}
+.scam .say::before{content:"常聽到：";color:var(--red);font-weight:700}
+.scam p{margin:0 0 8px;font-size:16px}
+.scam .harm{color:var(--mute);font-size:15px}
+.scam .case{font-size:15px;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.warn{background:var(--tint)}
+.warn .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
+.flags{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.flags li{background:var(--card);border-left:5px solid var(--red);padding:12px 16px;border-radius:4px;font-weight:500}
+.help{background:var(--red2);color:#fff;border-radius:8px;padding:24px 26px;align-self:start}
+.help h3{font-size:24px;color:var(--gold);margin-bottom:12px}
+.help dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:baseline}
+.help dt{font:900 32px/1 "Noto Serif TC",serif;color:#fff;white-space:nowrap}
+.help dd{margin:0;font-size:16px}
+.help p{font-size:15px;margin:16px 0 0;color:#f3d9d2}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.topic{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 18px;min-height:56px;font:600 18px "Noto Serif TC",serif;text-decoration:none;cursor:pointer;color:var(--ink);text-align:left;width:100%}
+.topic:hover,.topic:focus-visible,.topic[aria-pressed=true]{border-color:var(--red);background:var(--tint);outline:none}
+.topic small{font:500 14px "Noto Sans TC",sans-serif;color:var(--mute);white-space:nowrap}
+.qa{display:grid;gap:12px;margin-top:28px}
+.qa details{background:var(--card);border:1px solid var(--line);border-radius:6px}
+.qa summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;gap:14px;align-items:baseline;font:600 19px/1.5 "Noto Serif TC",serif}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"問";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-size:16px}
+.qa summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.qa .tag{margin-left:auto;flex:none;font:500 13px "Noto Sans TC",sans-serif;color:var(--red);border:1px solid var(--red);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.ans{padding:0 20px 18px 66px}
+.ans p{margin:0 0 12px;max-width:44em}
+.ans .lead{font-weight:500;font-size:18px}
+.truth{border-top:1px solid var(--line);margin:4px 0 14px;padding-top:12px}
+.truth h4{font:700 17px "Noto Serif TC",serif;color:var(--red);margin:0 0 8px}
+.ans .key{background:var(--tint);border-left:4px solid var(--gold);padding:10px 14px;font-weight:500}
+.ans .src{font-size:14px;color:var(--mute);margin:0}
+.empty{display:none;color:var(--mute);padding:16px 0}
+footer{background:var(--red2);color:#f3d9d2;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
+footer h3{color:var(--gold);font-size:18px;margin-bottom:8px}
+footer p{margin:0 0 8px}
+@media(max-width:760px){.hero .wrap,.warn .wrap{grid-template-columns:minmax(0,1fr)}.burner{height:220px;order:-1}.ans{padding-left:20px}.qa .tag{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>信仰不迷思</b><a href="#scams">常見騙局</a><a href="#warn">警訊與求助</a><a href="#topics">主題問答</a><a href="#about">關於本站</a></div></nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>花錢消災之前，<br><span>先把問題問清楚</span></h1>
+      <p>超度、拜拜、嬰靈、中邪、收驚……這些說法常被拿來讓人害怕、花錢，甚至受到傷害。這裡用白話問答，說明這些說法背後的道理，幫你冷靜判斷。</p>
+      <form class="search" id="sf" role="search">
+        <label for="q" class="vh" style="position:absolute;left:-9999px">搜尋問答</label>
+        <input id="q" type="search" placeholder="例如：嬰靈、超度、收驚" autocomplete="off">
+      </form>
+    </div>
+    <div class="burner" aria-hidden="true">
+      <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMax meet">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f0c656"/><stop offset=".55" stop-color="#d9a531"/><stop offset="1" stop-color="#9c6f16"/></linearGradient></defs>
+        <path class="smoke" d="M190 175 C170 150 215 135 200 110 C185 85 150 95 150 65 C150 30 195 15 225 30 C255 45 255 80 230 95 C212 106 205 118 205 135" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+        <circle cx="205" cy="158" r="6" fill="#fff" opacity=".9"/>
+        <path d="M176 188 L182 160 M200 188 L200 150 M224 188 L218 160" stroke="#3a1a10" stroke-width="4"/>
+        <circle cx="182" cy="160" r="3" fill="#ffb347"/><circle cx="200" cy="150" r="3" fill="#ffb347"/><circle cx="218" cy="160" r="3" fill="#ffb347"/>
+        <ellipse cx="200" cy="312" rx="150" ry="10" fill="#000" opacity=".2"/>
+        <path d="M95 190 H305 L290 205 H110 Z" fill="url(#g)"/>
+        <path d="M110 205 H290 C290 260 255 285 200 285 C145 285 110 260 110 205 Z" fill="url(#g)"/>
+        <path d="M110 205 H290 C289 215 287 224 283 232 H117 C113 224 111 215 110 205 Z" fill="#000" opacity=".12"/>
+        <path d="M145 280 L130 312 M255 280 L270 312 M200 286 L200 312" stroke="#9c6f16" stroke-width="12" stroke-linecap="round"/>
+        <path d="M96 190 Q80 205 96 222 M304 190 Q320 205 304 222" fill="none" stroke="#d9a531" stroke-width="8"/>
+        <path d="M150 248 H250" stroke="#fff3c4" stroke-width="2" opacity=".6"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="scams">
+  <div class="wrap">
+    <div class="sec-h"><h2>常見的宗教與民俗騙局</h2><p>以下都是台灣近年法院判決或新聞報導過的真實類型。</p></div>
+    <div class="scams" id="scamList"></div>
+  </div>
+</section>
+
+<section class="band warn" id="warn">
+  <div class="wrap">
+    <div>
+      <div class="sec-h"><h2>遇到這些情況，請先停下來</h2></div>
+      <ul class="flags" id="flagList"></ul>
+    </div>
+    <aside class="help">
+      <h3>需要幫忙時</h3>
+      <dl>
+        <dt>110</dt><dd>報案，人身安全受到威脅時</dd>
+        <dt>165</dt><dd>反詐騙諮詢專線，懷疑被騙錢時</dd>
+        <dt>113</dt><dd>保護專線，遭受性侵、家暴時</dd>
+        <dt>1925</dt><dd>安心專線，情緒低落、想不開時</dd>
+      </dl>
+      <p>身體或情緒不舒服，請先看醫生。正派的宗教不會要你停藥、瞞著家人，或用恐嚇逼你付錢。</p>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="topics">
+  <div class="wrap">
+    <div class="sec-h"><h2>主題問答</h2><p>點選主題篩選，或在上方搜尋。目前共 <b id="total">87</b> 題。</p></div>
+    <div class="topics" id="topicList"></div>
+    <div class="qa" id="qaList"></div>
+    <p class="empty" id="empty">找不到相關問答，試試其他關鍵字。</p>
+  </div>
+</section>
+
+<footer class="band" id="about">
+  <div class="wrap">
+    <div><h3>關於本站</h3><p>本站整理常見的宗教與民俗信仰疑問，用白話說明，希望大家建立正知正見，不迷信、不受騙。</p><p>資料來源：許衡山老師的著作</p><p>騙局案例引自公開新聞與法院判決，連結附於各案例。</p></div>
+    <div><h3>提醒</h3><p>本站內容為信仰觀念的分享，不能取代醫療、法律或心理專業協助。</p></div>
+  </div>
+</footer>
+
+<script src="qa.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const scams=[
+ {t:'假借治病、改運進行性侵',say:'「你卡到陰」「靈魂破洞要補氣」',harm:'身心重創，往往持續多年',c:'宜蘭私人宮廟宮主以此說法性侵婦人 39 次，2026 年一審判 25 年',u:'https://www.worldjournal.com/wj/amp/story/121221/9555072',s:'世界日報'},
+ {t:'收驚、驅邪時猥褻',say:'「你卡得很嚴重，要把衣服解開」',harm:'身心受創',c:'新店宮廟宮主藉收驚猥褻女信徒，判刑 7 個月',u:'https://udn.com/news/story/7317/9602052',s:'聯合報'},
+ {t:'以驅魔、管教為名施暴',say:'「不聽話就是被魔附身，要打出來」',harm:'重傷、失明，甚至死亡',c:'某教團以「借竅驅魔」毆打信徒，1 死 1 失明 13 傷',u:'https://udn.com/news/story/7321/9106012',s:'聯合報'},
+ {t:'問事、祭改、分靈斂財',say:'「不祭改會出大事」「神明分靈給你」',harm:'財產損失，常一次數十萬',c:'基隆夫妻以問事、祭改騙走 5 名信徒約 474 萬元，各判 3 年',u:'https://www.cna.com.tw/news/asoc/201711210235.aspx',s:'中央社'},
+ {t:'網路算命、斬桃花法事',say:'「你有爛桃花，要做法事」',harm:'財產損失，付錢後被封鎖',c:'臉書「姻緣神」法事收 2,999 至 19,999 元，無效不退款',u:'https://today.line.me/tw/v3/article/PGyZ62l',s:'LINE TODAY'},
+ {t:'靈骨塔、法物投資詐騙',say:'「塔位會增值，買了可以高價轉賣」',harm:'長者財產損失，常達千萬',c:'詐團 4 年騙得約 4,000 萬元，一名長者買了 80 多個塔位',u:'https://news.pts.org.tw/article/798599',s:'公視新聞'},
+ {t:'嬰靈、病情恐嚇',say:'「你有拿過孩子」「不照做病會加重」',harm:'罪惡感、焦慮、延誤就醫',c:'有佛堂負責人對乳癌信徒稱不從病會加重，二審判 16 年',u:'https://udn.com/news/story/7317/9284151',s:'聯合報'}
+];
+document.getElementById('scamList').innerHTML=scams.map(x=>`<article class="scam"><h3>${esc(x.t)}</h3><p class="say">${esc(x.say)}</p><p class="harm">造成：${esc(x.harm)}</p><p class="case">案例：${esc(x.c)}（<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.s)}</a>）</p></article>`).join('');
+
+const flags=['說你「卡到陰」「有嬰靈」「冤親債主」，不處理就會出事','要求單獨相處、關門、脫衣或碰觸身體','要你瞞著家人，或要家人迴避','費用一再加碼，「隨喜」卻有建議金額','要你停藥、不要看醫生','說塔位、法物、開運物會增值','不准離開團體，用「管教」打罵或限制行動'];
+document.getElementById('flagList').innerHTML=flags.map(f=>`<li>${esc(f)}</li>`).join('');
+
+const qa=window.QA||[];
+const topics=["超度與往生後事", "拜拜、祭祀與求神", "嬰靈與墮胎", "中邪、外靈與鬼", "收驚", "符咒、法術與降頭", "乩童、神壇與通靈人士", "命理、風水與改運", "因果與命運"].map(n=>[n,qa.filter(x=>x.tp===n).length]);
+let cur='';
+const tl=document.getElementById('topicList'),ql=document.getElementById('qaList'),qi=document.getElementById('q'),em=document.getElementById('empty');
+tl.innerHTML=topics.map(([n,c])=>`<button class="topic" type="button" data-t="${esc(n)}" aria-pressed="false">${esc(n)}<small>${c} 題</small></button>`).join('');
+const render=()=>{
+  const w=qi.value.trim();
+  const list=qa.filter(x=>(!cur||x.tp===cur)&&(!w||(x.q+x.a.join('')+x.t.join('')+x.k+x.tp).includes(w)));
+  ql.innerHTML=list.map(x=>`<details><summary>${esc(x.q)}<span class="tag">${esc(x.tp)}</span></summary><div class="ans">${x.a.map(p=>`<p class="lead">${esc(p)}</p>`).join('')}<div class="truth"><h4>真理實相解說</h4>${x.t.map(p=>`<p>${esc(p)}</p>`).join('')}</div><p class="key">${esc(x.k)}</p></div></details>`).join('');
+  em.style.display=list.length?'none':'block';
+  tl.querySelectorAll('.topic').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===cur));
+};
+tl.addEventListener('click',e=>{const b=e.target.closest('.topic');if(!b)return;cur=cur===b.dataset.t?'':b.dataset.t;render();});
+qi.addEventListener('input',()=>{render();});
+document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();render();document.getElementById('topics').scrollIntoView({behavior:'smooth'});});
+document.getElementById('total').textContent=qa.length;
+render();
+}
+</script>
+</body>
+</html>
