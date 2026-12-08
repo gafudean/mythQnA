@@ -29,7 +29,7 @@ a{color:inherit}
 .sample{background:var(--gold);color:#221a17;text-align:center;font-size:14px;padding:6px 16px}
 nav{position:sticky;top:0;z-index:5;background:var(--red2);color:#fff}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px max(5vw,16px)}
-nav b{font-family:"Noto Serif TC",serif;font-size:20px;color:var(--gold);margin-right:auto}
+nav b{font-family:"Noto Serif TC",serif;font-weight:900;font-size:40px;line-height:1.2;letter-spacing:.03em;color:var(--gold);margin-right:auto}
 nav a{text-decoration:none;font-size:15px;padding:8px 0;opacity:.92}
 nav a:hover{opacity:1;text-decoration:underline}
 .hero{background:var(--red);color:#fff;padding-bottom:0}
@@ -68,9 +68,19 @@ nav a:hover{opacity:1;text-decoration:underline}
 .help p{font-size:15px;margin:16px 0 0;color:#f3d9d2}
 .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
 .topic{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 18px;min-height:56px;font:600 18px "Noto Serif TC",serif;text-decoration:none;cursor:pointer;color:var(--ink);text-align:left;width:100%}
-.topic:hover,.topic:focus-visible,.topic[aria-pressed=true]{border-color:var(--red);background:var(--tint);outline:none}
+.topic:hover,.topic:focus-visible{border-color:var(--red);background:var(--tint);outline:none}
 .topic small{font:500 14px "Noto Sans TC",sans-serif;color:var(--mute);white-space:nowrap}
 .qa{display:grid;gap:12px;margin-top:28px}
+.grp{display:grid;gap:12px}
+.grp+.grp{margin-top:20px}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--c);color:#fff;border-radius:8px;padding:14px 20px;font-size:22px;font-weight:900;margin:0;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.gh small{font:500 14px "Noto Sans TC",sans-serif;background:rgba(255,255,255,.2);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.qa .grp details{border-left:5px solid var(--c)}
+.grp summary::before{background:var(--c)}
+.topic{border-left:6px solid var(--c,var(--red))}
+.topic[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.topic[aria-pressed=true] small{color:#fff}
+
 .qa details{background:var(--card);border:1px solid var(--line);border-radius:6px}
 .qa summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;gap:14px;align-items:baseline;font:600 19px/1.5 "Noto Serif TC",serif}
 .qa summary::-webkit-details-marker{display:none}
@@ -93,7 +103,7 @@ footer p{margin:0 0 8px}
 body{font-size:16px;line-height:1.7}
 nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:16px;padding:6px 16px;scrollbar-width:none}
 nav .wrap::-webkit-scrollbar{display:none}
-nav b{font-size:17px;flex:none}
+nav b{font-size:28px;flex:none}
 nav a{flex:none;font-size:15px;padding:10px 0}
 nav .lg{display:none}
 .hero{padding-top:20px}
@@ -114,11 +124,14 @@ nav .lg{display:none}
 .help{padding:18px}
 .help dt{font-size:26px}
 #topics .sec-h{margin-bottom:10px}
-.topics{display:flex;overflow-x:auto;gap:8px;position:sticky;top:56px;z-index:4;background:var(--bg);margin:0 -16px;padding:8px 16px;scrollbar-width:none}
+.topics{display:flex;overflow-x:auto;gap:8px;position:sticky;top:58px;z-index:4;background:var(--bg);margin:0 -16px;padding:8px 16px;scrollbar-width:none}
 .topics::-webkit-scrollbar{display:none}
 .topic{flex:none;width:auto;min-height:40px;padding:8px 14px;font-size:15px;border-radius:99px;gap:6px}
 .topic small{font-size:12px}
 .qa{margin-top:12px;gap:10px}
+.gh{font-size:19px;padding:12px 14px}
+.grp{gap:10px}
+.topic{border-left-width:1px;border-color:var(--c)}
 .qa summary{padding:14px 14px;font-size:17px;gap:10px}
 .qa summary::before{width:28px;height:28px;font-size:14px}
 .ans{padding:0 14px 14px}
@@ -211,13 +224,13 @@ nav .lg{display:none}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const scams=[
- {t:'假借治病、改運進行性侵',say:'「你卡到陰」「靈魂破洞要補氣」',harm:'身心重創，往往持續多年',c:'宜蘭私人宮廟宮主以此說法性侵婦人 39 次，2026 年一審判 25 年',u:'https://www.worldjournal.com/wj/amp/story/121221/9555072',s:'世界日報'},
- {t:'收驚、驅邪時猥褻',say:'「你卡得很嚴重，要把衣服解開」',harm:'身心受創',c:'新店宮廟宮主藉收驚猥褻女信徒，判刑 7 個月',u:'https://udn.com/news/story/7317/9602052',s:'聯合報'},
- {t:'以驅魔、管教為名施暴',say:'「不聽話就是被魔附身，要打出來」',harm:'重傷、失明，甚至死亡',c:'某教團以「借竅驅魔」毆打信徒，1 死 1 失明 13 傷',u:'https://udn.com/news/story/7321/9106012',s:'聯合報'},
+ {t:'假借治病、改運進行性侵',say:'「你卡到陰」「靈魂破洞要補氣」',harm:'身心重創，往往持續多年',c:'宜蘭私人宮廟宮主以此說法性侵婦人 39 次，2026 年一審判 25 年',u:'https://www.ettoday.net/news/20260607/3179310.htm',s:'ETtoday'},
+ {t:'利用宮廟信任猥褻信徒',say:'「我是神明代言人」「神明降駕要你配合」',harm:'身心受創',c:'桃園宮廟乩童趁女信眾熟睡猥褻，事後假借降駕道歉，判刑 8 個月',u:'https://www.mirrormedia.mg/story/amp/20201230soc006',s:'鏡週刊'},
+ {t:'以驅魔、管教為名施暴',say:'「不聽話就是被魔附身，要打出來」',harm:'重傷、失明，甚至死亡',c:'某教團以「借竅驅魔」毆打信眾，15 人受害、1 死 1 失明，主嫌等 10 人遭起訴',u:'https://news.pts.org.tw/article/463808',s:'公視新聞'},
  {t:'問事、祭改、分靈斂財',say:'「不祭改會出大事」「神明分靈給你」',harm:'財產損失，常一次數十萬',c:'基隆夫妻以問事、祭改騙走 5 名信徒約 474 萬元，各判 3 年',u:'https://www.cna.com.tw/news/asoc/201711210235.aspx',s:'中央社'},
- {t:'網路算命、斬桃花法事',say:'「你有爛桃花，要做法事」',harm:'財產損失，付錢後被封鎖',c:'臉書「姻緣神」法事收 2,999 至 19,999 元，無效不退款',u:'https://today.line.me/tw/v3/article/PGyZ62l',s:'LINE TODAY'},
+ {t:'網路算命、斬桃花法事',say:'「你有爛桃花，要做法事」「鎖心術能挽回他」',harm:'財產損失，有人被騙上千萬',c:'夫妻以命理中心粉專宣稱能斬桃花、挽回感情，單一被害人被騙近 1,400 萬元，2026 年遭起訴',u:'https://news.pts.org.tw/article/789081',s:'公視新聞'},
  {t:'靈骨塔、法物投資詐騙',say:'「塔位會增值，買了可以高價轉賣」',harm:'長者財產損失，常達千萬',c:'詐團 4 年騙得約 4,000 萬元，一名長者買了 80 多個塔位',u:'https://news.pts.org.tw/article/798599',s:'公視新聞'},
- {t:'嬰靈、病情恐嚇',say:'「你有拿過孩子」「不照做病會加重」',harm:'罪惡感、焦慮、延誤就醫',c:'有佛堂負責人對乳癌信徒稱不從病會加重，二審判 16 年',u:'https://udn.com/news/story/7317/9284151',s:'聯合報'}
+ {t:'嬰靈、病情、因果恐嚇',say:'「你有拿過孩子」「要扭轉因果才會好」',harm:'罪惡感、焦慮、延誤就醫，甚至遭性侵',c:'台中佛堂負責人以健康、感情困擾為切入點，誆稱能「扭轉因果」，15 年間性侵 5 名女信徒 58 次',u:'https://www.hk01.com/%E7%86%B1%E7%88%86%E8%A9%B1%E9%A1%8C/60234433/%E6%80%A7%E4%BA%A4%E8%BD%89%E5%9B%A0%E6%9E%9C-%E7%A5%9E%E6%A3%8D%E7%B9%BC%E6%89%BF%E6%AF%8D%E6%95%99%E6%B4%BE%E8%87%AA%E7%A8%B1-%E7%84%A1%E4%B8%8A%E4%B9%8B%E4%B8%BB-%E6%80%A7%E4%BE%B55%E5%A5%B3%E4%BF%A1%E5%BE%9258%E6%AC%A1',s:'香港01'}
 ];
 document.getElementById('scamList').innerHTML=scams.map(x=>`<article class="scam"><h3>${esc(x.t)}</h3><p class="say">${esc(x.say)}</p><p class="harm">造成：${esc(x.harm)}</p><p class="case">案例：${esc(x.c)}（<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.s)}</a>）</p></article>`).join('');
 
@@ -225,14 +238,16 @@ const flags=['說你「卡到陰」「有嬰靈」「冤親債主」，不處理
 document.getElementById('flagList').innerHTML=flags.map(f=>`<li>${esc(f)}</li>`).join('');
 
 const qa=window.QA||[];
+const cols=["#a8231b", "#c25a17", "#8a5a12", "#5b3a8c", "#1f6f6a", "#7a2048", "#2c4f8a", "#4d6b1f", "#6b4a2e"];
 const topics=["超度與往生後事", "拜拜、祭祀與求神", "嬰靈與墮胎", "中邪、外靈與鬼", "收驚", "符咒、法術與降頭", "乩童、神壇與通靈人士", "命理、風水與改運", "因果與命運"].map(n=>[n,qa.filter(x=>x.tp===n).length]);
 let cur='';
 const tl=document.getElementById('topicList'),ql=document.getElementById('qaList'),qi=document.getElementById('q'),em=document.getElementById('empty');
-tl.innerHTML=topics.map(([n,c])=>`<button class="topic" type="button" data-t="${esc(n)}" aria-pressed="false">${esc(n)}<small>${c} 題</small></button>`).join('');
+tl.innerHTML=topics.map(([n,c],i)=>`<button class="topic" type="button" style="--c:${cols[i]}" data-t="${esc(n)}" aria-pressed="false">${esc(n)}<small>${c} 題</small></button>`).join('');
 const render=()=>{
   const w=qi.value.trim();
   const list=qa.filter(x=>(!cur||x.tp===cur)&&(!w||(x.q+x.a.join('')+x.t.join('')+x.k+x.tp).includes(w)));
-  ql.innerHTML=list.map(x=>`<details><summary>${esc(x.q)}<span class="tag">${esc(x.tp)}</span></summary><div class="ans">${x.a.map(p=>`<p class="lead">${esc(p)}</p>`).join('')}<div class="truth"><h4>真理實相解說</h4>${x.t.map(p=>`<p>${esc(p)}</p>`).join('')}</div><p class="key">${esc(x.k)}</p></div></details>`).join('');
+  const one=x=>`<details><summary>${esc(x.q)}</summary><div class="ans">${x.a.map(p=>`<p class="lead">${esc(p)}</p>`).join('')}<div class="truth"><h4>真理實相解說</h4>${x.t.map(p=>`<p>${esc(p)}</p>`).join('')}</div><p class="key">${esc(x.k)}</p></div></details>`;
+  ql.innerHTML=topics.map(([n],i)=>{const g=list.filter(x=>x.tp===n);if(!g.length)return'';return `<section class="grp" style="--c:${cols[i]}"><h3 class="gh">${esc(n)}<small>${g.length} 題</small></h3>${g.map(one).join('')}</section>`}).join('');
   em.style.display=list.length?'none':'block';
   tl.querySelectorAll('.topic').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===cur));
 };
