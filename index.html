@@ -144,7 +144,7 @@ nav .lg{display:none}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>信仰不迷思</b><a href="#scams"><span class="lg">常見</span>騙局</a><a href="#warn">警訊<span class="lg">與求助</span></a><a href="#topics"><span class="lg">主題</span>問答</a><a href="#about">關於<span class="lg">本站</span></a></div></nav>
+<nav><div class="wrap"><b>信仰不迷思</b><a href="#topics"><span class="lg">主題</span>問答</a><a href="#scams"><span class="lg">常見</span>騙局</a><a href="#warn">警訊<span class="lg">與求助</span></a><a href="#about">關於<span class="lg">本站</span></a></div></nav>
 
 <header class="band hero">
   <div class="wrap">
@@ -175,7 +175,16 @@ nav .lg{display:none}
   </div>
 </header>
 
-<section class="band" id="scams">
+<section class="band" id="topics">
+  <div class="wrap">
+    <div class="sec-h"><h2>主題問答</h2><p>點選主題篩選，或在上方搜尋。目前共 <b id="total">87</b> 題。</p></div>
+    <div class="topics" id="topicList"></div>
+    <div class="qa" id="qaList"></div>
+    <p class="empty" id="empty">找不到相關問答，試試其他關鍵字。</p>
+  </div>
+</section>
+
+<section class="band" id="scams" style="border-top:1px solid var(--line)">
   <div class="wrap">
     <div class="sec-h"><h2>常見的宗教與民俗騙局</h2><p>以下都是台灣近年法院判決或新聞報導過的真實類型。</p></div>
     <div class="scams" id="scamList"></div>
@@ -202,14 +211,6 @@ nav .lg{display:none}
   </div>
 </section>
 
-<section class="band" id="topics">
-  <div class="wrap">
-    <div class="sec-h"><h2>主題問答</h2><p>點選主題篩選，或在上方搜尋。目前共 <b id="total">87</b> 題。</p></div>
-    <div class="topics" id="topicList"></div>
-    <div class="qa" id="qaList"></div>
-    <p class="empty" id="empty">找不到相關問答，試試其他關鍵字。</p>
-  </div>
-</section>
 
 <footer class="band" id="about">
   <div class="wrap">
