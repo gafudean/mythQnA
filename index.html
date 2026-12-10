@@ -185,6 +185,13 @@ footer h3{font-size:16px}
 .top{display:none;position:fixed;right:16px;bottom:16px;z-index:6;width:48px;height:48px;place-items:center;border-radius:50%;background:var(--red);color:#fff;text-decoration:none;font-size:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 @media(max-width:760px){.hero .wrap,.warn .wrap{grid-template-columns:minmax(0,1fr)}.burner{height:220px;order:-1}.ans{padding-left:20px}.qa .tag{display:none}}
 @media(max-width:600px){.ans{padding-left:12px}.burner{height:96px}.top{width:42px;height:42px;font-size:18px}}
+/* 回答色塊：白話回答淺綠、真理實相解說淺紫 */
+.ans .plain{background:light-dark(#e8f6ea,#1c2b1f);border-left:4px solid light-dark(#5aa86a,#4f9a5f);border-radius:6px;padding:12px 16px;margin:0 0 12px}
+.ans .plain p:last-child{margin-bottom:0}
+.truth{background:light-dark(#f1eafb,#261f33);border-top:0;border-left:4px solid light-dark(#9a7cc9,#8a6cc0);border-radius:6px;padding:12px 16px;margin:0 0 12px}
+.truth h4{color:light-dark(#5b3a91,#c9b3f0)}
+.truth p:last-child{margin-bottom:0}
+@media(max-width:600px){.ans .plain,.truth{padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -1425,7 +1432,7 @@ tl.innerHTML=topics.map(([n,c],i)=>`<button class="topic" type="button" style="-
 const render=()=>{
   const w=qi.value.trim();
   const list=qa.filter(x=>(!cur||x.tp===cur)&&(!w||(x.q+x.a.join('')+x.t.join('')+x.k+x.tp).includes(w)));
-  const one=x=>`<details><summary>${esc(x.q)}</summary><div class="ans">${x.a.map(p=>`<p class="lead">${esc(p)}</p>`).join('')}<div class="truth"><h4>真理實相解說</h4>${x.t.map(p=>`<p>${esc(p)}</p>`).join('')}</div><p class="key">${esc(x.k)}</p></div></details>`;
+  const one=x=>`<details><summary>${esc(x.q)}</summary><div class="ans"><div class="plain">${x.a.map(p=>`<p class="lead">${esc(p)}</p>`).join('')}</div><div class="truth"><h4>真理實相解說</h4>${x.t.map(p=>`<p>${esc(p)}</p>`).join('')}</div><p class="key">${esc(x.k)}</p></div></details>`;
   ql.innerHTML=topics.map(([n],i)=>{const g=list.filter(x=>x.tp===n);if(!g.length)return'';return `<section class="grp" style="--c:${cols[i]}"><h3 class="gh">${esc(n)}<small>${g.length} 題</small></h3>${g.map(one).join('')}</section>`}).join('');
   em.style.display=list.length?'none':'block';
   tl.querySelectorAll('.topic').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===cur));
